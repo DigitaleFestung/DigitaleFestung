@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+
+const techSpecs = await getCollection('technische-daten');
+const sortedSpecs = techSpecs.sort((a, b) => a.data.order - b.data.order);
+---
+<section id="technik" class="py-32 lg:py-48 bg-white text-base">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+        <div class="mb-24">
+            <h2 class="text-5xl font-black text-kbmBlue italic uppercase tracking-tighter">Technische Daten</h2>
+            <p class="text-kbmGray mt-4 font-bold tracking-widest uppercase text-sm">Leistungsvergleich der Referenzmodelle</p>
+            <div class="w-32 h-3 bg-kbmAccent mt-6"></div>
+        </div>
+
+        <div class="overflow-x-auto rounded-[3rem] border border-slate-200 shadow-xl">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-base">
+                        <th class="px-12 py-8 text-xs font-black text-kbmBlue uppercase tracking-[0.3em] italic">Merkmal</th>
+                        <th class="px-12 py-8 text-xs font-black text-kbmBlue uppercase tracking-[0.3em] italic text-center bg-green-50/30">Typ B-60 (Standard)</th>
+                        <th class="px-12 py-8 text-xs font-black text-kbmBlue uppercase tracking-[0.3em] italic text-center">Typ F-168 (Power)</th>
+                    </tr>
+                </thead>
+                <tbody class="text-lg">
+                    {sortedSpecs.map(spec => (
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="px-12 py-8 font-black text-slate-700 uppercase text-sm italic tracking-wider">{spec.data.merkmal}</td>
+                            <td class="px-12 py-8 text-slate-600 text-center bg-green-50/10">{spec.data.typStandard}</td>
+                            <td class="px-12 py-8 text-slate-600 text-center">{spec.data.typPower}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,59 @@
+---
+---
+<section id="kontakt" class="py-32 lg:py-48 bg-slate-50">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-24">
+            <div>
+                <h2 class="text-5xl lg:text-7xl font-black text-kbmBlue italic uppercase leading-none mb-10 tracking-tighter">Persönliche<br>Beratung.</h2>
+                <p class="text-slate-600 text-2xl mb-16 leading-relaxed font-medium italic">
+                    Wir bewegen, was andere nur rühren. Fordern Sie jetzt Ihr individuelles Angebot an.
+                </p>
+                <div class="space-y-10 text-base">
+                    <div class="flex items-center space-x-8">
+                        <div class="w-16 h-16 bg-white rounded-2xl shadow-xl flex items-center justify-center text-kbmBlue border border-slate-200">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 011.94.82l-1.5 8.235a1 1 0 01-1.89.4l-2.26-4.105z M14 19l2.26-4.105a1 1 0 011.89-.4l1.5 8.235a1 1 0 01-1.94.82h-3.28a2 2 0 01-2-2z"/></svg>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] font-black text-slate-400 uppercase tracking-[0.4em] italic mb-1">Zentrale Hamminkeln</span>
+                            <span class="text-3xl font-black text-kbmBlue tracking-tighter">+49 (0) 28 52 / 91 11-0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-12 lg:p-16 rounded-[4rem] shadow-2xl border border-slate-200 text-base">
+                <form id="contact-form" action="#" method="POST" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <label class="block text-[11px] font-black text-slate-400 uppercase tracking-[0.3em] mb-3 italic ml-1">Name</label>
+                            <input type="text" name="name" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 focus:ring-kbmAccent/10 transition" placeholder="Vor- & Nachname">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-black text-slate-400 uppercase tracking-[0.3em] mb-3 italic ml-1 text-nowrap">Unternehmen</label>
+                            <input type="text" name="company" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 focus:ring-kbmAccent/10 transition" placeholder="Firma / Betrieb">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-black text-slate-400 uppercase tracking-[0.3em] mb-3 italic ml-1">Anfrage-Typ</label>
+                        <select name="type" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 focus:ring-kbmAccent/10 transition appearance-none cursor-pointer">
+                            <option>Neuanlage / Konfiguration</option>
+                            <option>Ersatzteil-Anforderung</option>
+                            <option>Wartung / Service</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-black text-slate-400 uppercase tracking-[0.3em] mb-3 italic ml-1">Nachricht</label>
+                        <textarea name="message" rows="5" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 focus:ring-kbmAccent/10 transition" placeholder="Wie können wir helfen?"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-6 bg-kbmGreen text-white font-black rounded-2xl hover:bg-green-700 transition uppercase tracking-[0.3em] text-sm shadow-2xl">
+                        Anfrage jetzt senden
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    import '../js/contact.js';
+</script>

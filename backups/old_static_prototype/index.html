@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karl Buschmann Maschinenbau | Buschmann Güllerührwerke</title>
+    <!-- Tailwind CSS via CDN (Prototyping) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kbmBlue: '#1a365d',
+                        kbmGreen: '#289548',
+                        kbmGray: '#4a5568',
+                        kbmAccent: '#289548',
+                        kbmSuccess: '#289548',
+                        kbmWarning: '#f59e0b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Externes KBM Design -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased text-lg">
+
+    <!-- Header / Nav -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12 text-base">
+            <div class="flex justify-between h-24 items-center">
+                <div class="flex items-center space-x-4">
+                    <!-- KBM Official Logo -->
+                    <div class="relative w-20 h-20 flex items-center justify-center">
+                        <img src="logo_buschmann.svg" alt="Karl Buschmann Maschinenbau Logo" class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-black text-kbmBlue tracking-tighter uppercase leading-none italic">Buschmann</span>
+                        <span class="block text-[10px] font-bold text-kbmGray uppercase tracking-[0.3em] mt-1 text-nowrap">Maschinenbau GmbH</span>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:flex items-center space-x-10">
+                    <div class="flex space-x-10 items-center text-sm font-black uppercase tracking-widest">
+                        <a href="#produkte" class="hover:text-kbmAccent transition">Rührwerke</a>
+                        <a href="#biogas" class="hover:text-kbmAccent transition">Biogas</a>
+                        <a href="#kontakt" class="hover:text-kbmAccent transition">Beratung</a>
+                        <a id="nav-portal-btn" href="#portal" class="bg-kbmBlue text-white px-8 py-4 rounded-xl shadow-sm hover:bg-blue-800 transition flex items-center text-xs">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 00-2 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            Service Portal
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-48 pb-32 lg:pt-64 lg:pb-56 industrial-pattern overflow-hidden">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12 relative z-10 flex flex-col lg:flex-row items-center">
+            <div class="lg:w-3/5 text-white">
+                <div class="inline-block px-5 py-1.5 mb-8 text-xs font-black tracking-[0.4em] uppercase bg-kbmGreen/20 border border-kbmGreen/30 rounded-lg text-green-200">
+                    Est. 1958 | Hamminkeln
+                </div>
+                <h1 class="text-6xl lg:text-9xl font-black mb-10 leading-[0.85] italic tracking-tighter">
+                    Maximum<br>Mix-Power.
+                </h1>
+                <p class="text-2xl lg:text-3xl text-green-100/80 mb-16 leading-relaxed font-medium max-w-3xl">
+                    Made in Germany seit 1958. <br class="hidden md:block">
+                    Präzise Rührtechnik für Agrar, Biogas und Industrie.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6">
+                    <a href="#produkte" class="px-12 py-6 bg-white text-kbmBlue font-black rounded-xl shadow-2xl hover:bg-green-50 transition text-center uppercase tracking-widest text-sm">Produktkatalog</a>
+                    <a href="#portal" class="px-12 py-6 border-2 border-white/30 text-white font-black rounded-xl hover:bg-white/10 transition text-center uppercase tracking-widest text-sm">Technische Daten</a>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex lg:w-2/5 justify-center items-center relative h-[500px]">
+                <div class="absolute inset-0 blueprint-bg rounded-[3rem] opacity-20 border border-kbmGreen/30"></div>
+                <div class="relative w-80 h-80 border-2 border-dashed border-kbmGreen/30 rounded-full flex items-center justify-center animate-rotate-slow">
+                    <svg class="w-full h-full text-green-300 opacity-60 p-8" viewBox="0 0 200 200" fill="currentColor">
+                        <path d="M100 100 L150 50 Q180 80 150 110 Z" />
+                        <path d="M100 100 L50 150 Q20 120 50 90 Z" />
+                        <path d="M100 100 L150 150 Q120 180 90 150 Z" />
+                        <path d="M100 100 L50 50 Q80 20 110 50 Z" />
+                        <circle cx="100" cy="100" r="10" fill="white" />
+                    </svg>
+                </div>
+                <div class="absolute bottom-8 right-8 bg-kbmBlue/80 backdrop-blur-md px-6 py-3 rounded-xl border border-kbmGreen/30 text-[11px] font-mono text-green-200 shadow-2xl">
+                    KBM_UNIT_76_REV_A.CAD
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kernbereiche / Cards -->
+    <section id="produkte" class="py-32 lg:py-48">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+            <div class="mb-24">
+                <h2 class="text-5xl font-black text-kbmBlue italic uppercase tracking-tighter">Branchenlösungen</h2>
+                <div class="w-32 h-3 bg-kbmAccent mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm card-hover transition-all duration-500 flex flex-col h-full overflow-hidden">
+                    <div class="h-64 bg-slate-100 blueprint-bg flex items-center justify-center border-b border-slate-100">
+                        <svg class="w-40 h-40 text-slate-300" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1">
+                            <rect x="45" y="10" width="10" height="70" rx="2" />
+                            <circle cx="50" cy="80" r="15" stroke-dasharray="4 4" />
+                            <text x="5" y="15" fill="currentColor" font-size="6" font-family="monospace">AGRAR_TYPE_PTO</text>
+                        </svg>
+                    </div>
+                    <div class="p-12 flex flex-col flex-grow text-base">
+                        <h3 class="text-3xl font-black text-kbmBlue mb-6 italic uppercase leading-none">Agrar-Technik</h3>
+                        <p class="text-slate-600 mb-10 flex-grow leading-relaxed">
+                            Zapfwellen-Rührwerke der Typen <strong>B-60 bis F-168</strong>. Feuerverzinkt für maximale Langlebigkeit in Erdbecken und Hochbehältern.
+                        </p>
+                        <a href="#technik" class="text-kbmAccent font-black flex items-center group uppercase tracking-widest text-sm">
+                            Spezifikationen
+                            <svg class="w-5 h-5 ml-3 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div id="biogas" class="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm card-hover transition-all duration-500 flex flex-col h-full overflow-hidden">
+                    <div class="h-64 bg-slate-100 blueprint-bg flex items-center justify-center border-b border-slate-100 text-base">
+                        <svg class="w-40 h-40 text-slate-300" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1">
+                            <line x1="10" y1="50" x2="90" y2="50" stroke-width="2" />
+                            <rect x="20" y="40" width="5" height="20" rx="1" />
+                            <rect x="45" y="40" width="5" height="20" rx="1" />
+                            <circle cx="90" cy="50" r="8" stroke-dasharray="2 2" />
+                            <text x="5" y="15" fill="currentColor" font-size="6" font-family="monospace">PADDEL_PROFI_2025</text>
+                        </svg>
+                    </div>
+                    <div class="p-12 flex flex-col flex-grow text-base">
+                        <h3 class="text-3xl font-black text-kbmBlue mb-6 italic uppercase leading-none">Biogas-Sektor</h3>
+                        <p class="text-slate-600 mb-10 flex-grow leading-relaxed text-base">
+                            Hocheffiziente Einbau-Rührwerke für Fermenter. Optimierte Durchmischung zur Steigerung der Gasausbeute bei minimalem Strombedarf.
+                        </p>
+                        <a href="#biogas-detail" class="text-kbmAccent font-black flex items-center group uppercase tracking-widest text-sm">
+                            Innovation entdecken
+                            <svg class="w-5 h-5 ml-3 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm card-hover transition-all duration-500 flex flex-col h-full overflow-hidden text-base">
+                    <div class="h-64 bg-slate-100 blueprint-bg flex items-center justify-center border-b border-slate-100">
+                        <svg class="w-40 h-40 text-slate-300" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1">
+                            <rect x="48" y="20" width="4" height="60" rx="1" fill="currentColor" opacity="0.2" />
+                            <line x1="50" y1="20" x2="50" y2="80" stroke-width="1.5" />
+                            <path d="M35 75 L50 85 L65 75" stroke-width="2" stroke-linecap="round" />
+                            <circle cx="50" cy="25" r="3" fill="currentColor" />
+                            <path d="M40 30 L60 30 M40 40 L60 40 M40 50 L60 50" stroke-dasharray="2 2" />
+                            <text x="5" y="15" fill="currentColor" font-size="5" font-family="monospace" font-weight="bold">SLAT_MIXER_SPS_V2A</text>
+                        </svg>
+                    </div>
+                    <div class="p-12 flex flex-col flex-grow">
+                        <h3 class="text-3xl font-black text-kbmBlue mb-6 italic uppercase leading-none">Spaltenmixer</h3>
+                        <p class="text-slate-600 mb-10 flex-grow leading-relaxed">
+                            Speziallösungen für den Stallboden. Unsere mobilen Mixer passen durch engste Sehschlitze – Aufrühren ohne Umstallen.
+                        </p>
+                        <a href="#slat-mixer-detail" class="text-kbmAccent font-black flex items-center group uppercase tracking-widest text-sm">
+                            Modell-Übersicht
+                            <svg class="w-5 h-5 ml-3 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Paddel-Profi Detail Section -->
+    <section id="biogas-detail" class="py-32 lg:py-48 bg-slate-100 border-y border-slate-200 overflow-hidden">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+                <div class="order-2 lg:order-1 text-base">
+                    <div class="inline-block px-5 py-1.5 mb-8 text-xs font-black tracking-[0.4em] uppercase bg-green-500/10 text-green-700 border border-green-500/20 rounded-lg">
+                        Innovation 2025
+                    </div>
+                    <h2 class="text-5xl lg:text-7xl font-black text-kbmBlue italic uppercase leading-none mb-10 tracking-tighter">
+                        Paddel-Profi:<br>Der Flüsterriese.
+                    </h2>
+                    <p class="text-slate-600 text-2xl mb-12 leading-relaxed italic">
+                        Speziell für Fermenter mit hohem TS-Gehalt entwickelt. Biologicschonende Vermischung ohne Seile oder Ketten im Behälter.
+                    </p>
+                    
+                    <div class="space-y-8 mb-16 font-medium">
+                        <div class="flex items-start">
+                            <div class="mt-1 bg-green-500 rounded-full p-1.5 mr-6 shrink-0 shadow-lg text-white">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-kbmBlue italic uppercase tracking-widest text-sm mb-1">Maximale TS-Verträglichkeit</h4>
+                                <p class="text-slate-500">Sicheres Aufbrechen von Schwimmschichten bei minimalem Energiebedarf.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="mt-1 bg-green-500 rounded-full p-1.5 mr-6 shrink-0 shadow-lg text-white">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-kbmBlue italic uppercase tracking-widest text-sm mb-1 text-nowrap">Service ohne Entleerung</h4>
+                                <p class="text-slate-500">Antrieb und Lagerung sind von außen zugänglich für maximale Betriebssicherheit.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#kontakt" class="inline-flex items-center px-12 py-6 bg-kbmBlue text-white font-black rounded-xl shadow-2xl hover:bg-blue-800 transition uppercase tracking-[0.2em] text-sm">
+                        Planungsmappe anfordern
+                    </a>
+                </div>
+
+                <div class="order-1 lg:order-2 space-y-12 text-base">
+                    <div class="bg-white p-12 rounded-[4rem] shadow-2xl border border-slate-200 relative">
+                        <div class="absolute -top-6 -right-6 bg-kbmBlue text-white px-8 py-3 rounded-full font-black italic text-base shadow-2xl">
+                            KBM-PRO-2025
+                        </div>
+                        <div class="text-[11px] font-black text-slate-400 mb-10 uppercase tracking-[0.4em] italic border-b border-slate-100 pb-6">Leistungsdaten (Update 2025)</div>
+                        <div class="space-y-8">
+                            <div class="flex justify-between items-center py-2 border-b border-slate-50">
+                                <span class="text-slate-500 font-bold uppercase text-[11px] tracking-widest">Motorleistung</span>
+                                <span class="font-black text-kbmBlue text-2xl tracking-tighter text-nowrap">bis 30,0 kW</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-slate-50">
+                                <span class="text-slate-500 font-bold uppercase text-[11px] tracking-widest">Wellenlänge</span>
+                                <span class="font-black text-kbmBlue text-2xl tracking-tighter text-nowrap">bis 18,0 m</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-slate-50">
+                                <span class="text-slate-500 font-bold uppercase text-[11px] tracking-widest text-nowrap">Abtriebsdrehzahl</span>
+                                <span class="font-black text-kbmBlue text-2xl tracking-tighter italic text-nowrap">5 – 10 U/min</span>
+                            </div>
+                            <div class="mt-12 p-8 bg-green-50 rounded-3xl border border-green-100 text-center">
+                                <div class="text-[10px] text-green-700 uppercase font-black mb-2 tracking-[0.3em] italic">Emissionswert</div>
+                                <div class="text-4xl font-black text-green-600">65-68 dB(A)</div>
+                                <div class="text-[11px] text-green-700/60 font-bold mt-2 uppercase tracking-widest">Hocheffizienter Flüsterbetrieb</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spaltenmixer Detail Section -->
+    <section id="slat-mixer-detail" class="py-32 lg:py-48 bg-white border-b border-slate-200 overflow-hidden">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+                <div class="order-1 space-y-12 text-base">
+                    <div class="bg-slate-900 p-12 rounded-[4rem] shadow-2xl border border-slate-800 relative">
+                        <div class="absolute -top-6 -left-6 bg-kbmAccent text-white px-8 py-3 rounded-full font-black italic text-base shadow-2xl">
+                            SLAT-PRO-SPS
+                        </div>
+                        <div class="text-[11px] font-black text-slate-500 mb-10 uppercase tracking-[0.4em] italic border-b border-slate-800 pb-6">Einsatzparameter Stallboden</div>
+                        <div class="space-y-8 text-white">
+                            <div class="flex justify-between items-center py-2 border-b border-slate-800">
+                                <span class="text-slate-400 font-bold uppercase text-[11px] tracking-widest">Schlitzbreite</span>
+                                <span class="font-black text-kbmAccent text-2xl tracking-tighter text-nowrap">ab 25 mm</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-slate-800">
+                                <span class="text-slate-400 font-bold uppercase text-[11px] tracking-widest">Eintauchtiefe</span>
+                                <span class="font-black text-kbmAccent text-2xl tracking-tighter text-nowrap">bis 1,2 m</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-slate-800">
+                                <span class="text-slate-400 font-bold uppercase text-[11px] tracking-widest">Material</span>
+                                <span class="font-black text-white text-2xl tracking-tighter italic text-nowrap">V2A Edelstahl</span>
+                            </div>
+                            <div class="mt-12 p-8 bg-blue-500/10 rounded-3xl border border-blue-500/20 text-center">
+                                <div class="text-[10px] text-blue-400 uppercase font-black mb-2 tracking-[0.3em] italic">Mobilitäts-Faktor</div>
+                                <div class="text-4xl font-black text-blue-300">Ultra-Agile</div>
+                                <div class="text-[11px] text-blue-400/60 font-bold mt-2 uppercase tracking-widest">Ein-Mann-Bedienung möglich</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-2 text-base">
+                    <div class="inline-block px-5 py-1.5 mb-8 text-xs font-black tracking-[0.4em] uppercase bg-blue-500/10 text-blue-700 border border-blue-500/20 rounded-lg">
+                        Spezialtechnik Agrar
+                    </div>
+                    <h2 class="text-5xl lg:text-7xl font-black text-kbmBlue italic uppercase leading-none mb-10 tracking-tighter">
+                        Spaltenmixer:<br>Präzision im Schacht.
+                    </h2>
+                    <p class="text-slate-600 text-2xl mb-12 leading-relaxed italic">
+                        Kein Umstallen nötig. Unsere Spaltenmixer wurden entwickelt, um Gülle direkt unter dem Tierbestand aufzuhübschen und Fließfähigkeit wiederherzustellen.
+                    </p>
+                    
+                    <div class="space-y-8 mb-16 font-medium">
+                        <div class="flex items-start">
+                            <div class="mt-1 bg-kbmAccent rounded-full p-1.5 mr-6 shrink-0 shadow-lg text-white">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-kbmBlue italic uppercase tracking-widest text-sm mb-1">Schwenkflügel-Technologie</h4>
+                                <p class="text-slate-500">Flügel klappen erst im Kanal auf – maximale Rührleistung bei kleinsten Schlitzen.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="mt-1 bg-kbmAccent rounded-full p-1.5 mr-6 shrink-0 shadow-lg text-white">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-kbmBlue italic uppercase tracking-widest text-sm mb-1 text-nowrap">Korrosionsschutz</h4>
+                                <p class="text-slate-500">Komplett in Edelstahl ausgeführt für dauerhaften Einsatz in aggressiven Medien.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#kontakt" class="inline-flex items-center px-12 py-6 bg-slate-100 text-kbmBlue font-black rounded-xl shadow-lg hover:bg-slate-200 transition uppercase tracking-[0.2em] text-sm">
+                        Beratungsgespräch anfordern
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technische Daten Tabelle -->
+    <section id="technik" class="py-32 lg:py-48 bg-white text-base">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+            <div class="mb-24">
+                <h2 class="text-5xl font-black text-kbmBlue italic uppercase tracking-tighter">Technische Daten</h2>
+                <p class="text-kbmGray mt-4 font-bold tracking-widest uppercase text-sm">Leistungsvergleich der Referenzmodelle</p>
+                <div class="w-32 h-3 bg-kbmAccent mt-6"></div>
+            </div>
+
+            <div class="overflow-x-auto rounded-[3rem] border border-slate-200 shadow-xl">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-base">
+                            <th class="px-12 py-8 text-xs font-black text-kbmBlue uppercase tracking-[0.3em] italic">Merkmal</th>
+                            <th class="px-12 py-8 text-xs font-black text-kbmBlue uppercase tracking-[0.3em] italic text-center bg-green-50/30">Typ B-60 (Standard)</th>
+                            <th class="px-12 py-8 text-xs font-black text-kbmBlue uppercase tracking-[0.3em] italic text-center">Typ F-168 (Power)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-lg">
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="px-12 py-8 font-black text-slate-700 uppercase text-sm italic tracking-wider">Einsatz</td>
+                            <td class="px-12 py-8 text-slate-600 text-center bg-green-50/10">Gruben bis 3x8 m</td>
+                            <td class="px-12 py-8 text-slate-600 text-center">Großbehälter & Lagunen</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition text-base">
+                            <td class="px-12 py-8 font-black text-slate-700 uppercase text-sm italic tracking-wider">Außenrohr</td>
+                            <td class="px-12 py-8 text-slate-600 text-center bg-green-50/10 font-mono italic">Ø 60,3 mm</td>
+                            <td class="px-12 py-8 text-slate-600 text-center font-mono italic">Ø 168,3 mm (verstärkt)</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition text-base">
+                            <td class="px-12 py-8 font-black text-slate-700 uppercase text-sm italic tracking-wider">Rührflügel</td>
+                            <td class="px-12 py-8 text-slate-600 text-center bg-green-50/10 font-mono italic">Ø 450 mm</td>
+                            <td class="px-12 py-8 text-slate-600 text-center font-mono italic">Ø 850 mm (Massiv)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="px-12 py-8 font-black text-slate-700 uppercase text-sm italic tracking-wider">Leistung</td>
+                            <td class="px-12 py-8 text-slate-600 text-center bg-green-50/10 font-bold italic">Standard-PTO</td>
+                            <td class="px-12 py-8 text-slate-600 text-center font-black text-kbmBlue italic tracking-tighter">bis 250 kW (340 PS)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontakt Sektion -->
+    <section id="kontakt" class="py-32 lg:py-48 bg-slate-50">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24">
+                <div>
+                    <h2 class="text-5xl lg:text-7xl font-black text-kbmBlue italic uppercase leading-none mb-10 tracking-tighter">Persönliche<br>Beratung.</h2>
+                    <p class="text-slate-600 text-2xl mb-16 leading-relaxed font-medium italic">
+                        Wir bewegen, was andere nur rühren. Fordern Sie jetzt Ihr individuelles Angebot an.
+                    </p>
+                    <div class="space-y-10 text-base">
+                        <div class="flex items-center space-x-8">
+                            <div class="w-16 h-16 bg-white rounded-2xl shadow-xl flex items-center justify-center text-kbmBlue border border-slate-200">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 011.94.82l-1.5 8.235a1 1 0 01-1.89.4l-2.26-4.105z M14 19l2.26-4.105a1 1 0 011.89-.4l1.5 8.235a1 1 0 01-1.94.82h-3.28a2 2 0 01-2-2z"/></svg>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] font-black text-slate-400 uppercase tracking-[0.4em] italic mb-1">Zentrale Hamminkeln</span>
+                                <span class="text-3xl font-black text-kbmBlue tracking-tighter">+49 (0) 28 52 / 91 11-0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-12 lg:p-16 rounded-[4rem] shadow-2xl border border-slate-200 text-base">
+                    <form action="#" method="POST" class="space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <label class="block text-[11px] font-black text-slate-400 uppercase tracking-[0.3em] mb-3 italic ml-1">Name</label>
+                                <input type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 focus:ring-kbmAccent/10 transition" placeholder="Vor- & Nachname">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-black text-slate-400 uppercase tracking-[0.3em] mb-3 italic ml-1 text-nowrap">Unternehmen</label>
+                                <input type="text" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 focus:ring-kbmAccent/10 transition" placeholder="Firma / Betrieb">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-black text-slate-400 uppercase tracking-[0.3em] mb-3 italic ml-1">Anfrage-Typ</label>
+                            <select class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 focus:ring-kbmAccent/10 transition appearance-none cursor-pointer">
+                                <option>Neuanlage / Konfiguration</option>
+                                <option>Ersatzteil-Anforderung</option>
+                                <option>Wartung / Service</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-black text-slate-400 uppercase tracking-[0.3em] mb-3 italic ml-1">Nachricht</label>
+                            <textarea rows="5" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 focus:ring-kbmAccent/10 transition" placeholder="Wie können wir helfen?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-6 bg-kbmBlue text-white font-black rounded-2xl hover:bg-blue-800 transition uppercase tracking-[0.3em] text-sm shadow-2xl">
+                            Anfrage jetzt senden
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portal Section -->
+    <section id="portal" class="bg-slate-900 py-32 lg:py-48 text-white relative overflow-hidden text-base">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12 relative z-10 text-base">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+                <div>
+                    <h2 class="text-5xl lg:text-7xl font-black italic uppercase leading-none mb-10 tracking-tighter">Partner-Bereich</h2>
+                    <p class="text-slate-400 text-2xl mb-12 leading-relaxed italic">
+                        Exklusiver Zugriff auf CAD-Modelle und Leistungsdiagramme für autorisierte Partner.
+                    </p>
+                </div>
+                <div id="portal-card" class="bg-white/5 border border-white/10 p-16 rounded-[4rem] backdrop-blur-xl transition-all duration-700 shadow-2xl">
+                    <h4 class="text-3xl font-black mb-8 italic uppercase tracking-tighter">Technische Dokumentation</h4>
+                    
+                    <!-- Partner Dashboard -->
+                    <div id="partner-dashboard" class="space-y-8 animate-fade-in">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white/10 p-8 rounded-3xl border border-white/10 hover:bg-white/20 transition cursor-pointer group">
+                                <div class="flex justify-between items-start mb-6">
+                                    <div class="bg-kbmAccent/20 p-3 rounded-xl text-kbmAccent">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                    </div>
+                                    <span class="text-[10px] font-black bg-white/10 px-3 py-1 rounded-full uppercase tracking-widest">PDF</span>
+                                </div>
+                                <h5 class="font-black italic uppercase tracking-tighter text-lg mb-2">Montageanleitung</h5>
+                                <p class="text-slate-400 text-sm italic">Typ F-168 Rev. 2024</p>
+                                <div class="mt-6 flex items-center text-kbmAccent text-xs font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition">
+                                    Download <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                </div>
+                            </div>
+                            <div class="bg-white/10 p-8 rounded-3xl border border-white/10 hover:bg-white/20 transition cursor-pointer group">
+                                <div class="flex justify-between items-start mb-6">
+                                    <div class="bg-blue-400/20 p-3 rounded-xl text-blue-300">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 00-2 2z"/></svg>
+                                    </div>
+                                    <span class="text-[10px] font-black bg-white/10 px-3 py-1 rounded-full uppercase tracking-widest">STEP</span>
+                                </div>
+                                <h5 class="font-black italic uppercase tracking-tighter text-lg mb-2">CAD-Modell (3D)</h5>
+                                <p class="text-slate-400 text-sm italic">Slat-Mixer SPS v2</p>
+                                <div class="mt-6 flex items-center text-kbmAccent text-xs font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition">
+                                    In CAD laden <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-24 text-base">
+        <div class="max-w-[1600px] mx-auto px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-24 mb-24">
+                <div class="col-span-1 lg:col-span-2">
+                    <div class="flex items-center space-x-4 mb-8">
+                        <div class="relative w-16 h-16 flex items-center justify-center">
+                            <img src="logo_buschmann.svg" alt="Karl Buschmann Maschinenbau Logo" class="w-full h-full object-contain">
+                        </div>
+                        <span class="text-3xl font-black text-kbmBlue tracking-tighter uppercase italic">Buschmann</span>
+                    </div>
+                    <p class="text-slate-500 max-w-md text-xl leading-relaxed italic">
+                        Innovative Rührtechnik für die Agrarwirtschaft und Biogas-Industrie. Qualität seit über 65 Jahren.
+                    </p>
+                </div>
+                <div>
+                    <h5 class="font-black text-kbmBlue uppercase tracking-[0.4em] text-[11px] mb-10 italic">Rechtliches</h5>
+                    <ul class="text-base text-slate-600 space-y-6 font-bold uppercase tracking-widest">
+                        <li><a href="legal/impressum.html" class="hover:text-kbmAccent transition">Impressum</a></li>
+                        <li><a href="legal/datenschutz.html" class="hover:text-kbmAccent transition">Datenschutz</a></li>
+                        <li><a href="#" class="hover:text-kbmAccent transition">AGB</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-slate-100 text-[11px] text-slate-400 font-black uppercase tracking-[0.6em]">
+                &copy; 2026 Karl Buschmann Maschinenbau GmbH. Excellence in engineering.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Externes JavaScript -->
+    <script src="js/contact.js"></script>
+
+</body>
+</html>

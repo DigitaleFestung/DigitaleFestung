@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karl Buschmann Maschinenbau | Buschmann Güllerührwerke</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kbmBlue: '#1a365d',
+                        kbmGray: '#4a5568',
+                        kbmAccent: '#3b82f6',
+                        kbmSuccess: '#10b981',
+                        kbmWarning: '#f59e0b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        
+        .industrial-pattern {
+            background-color: #1a365d;
+            background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .secure-content-locked {
+            filter: blur(2px);
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* Verzicht auf Google Fonts im finalen Schritt, hier für den Prototyp Inter als System-Fallback */
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+    <!-- Header / Nav -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-kbmBlue text-white w-12 h-12 flex items-center justify-center rounded font-black text-xl shadow-lg">KB</div>
+                    <div>
+                        <span class="block text-xl font-black text-kbmBlue tracking-tighter uppercase leading-none italic">Buschmann</span>
+                        <span class="block text-[9px] font-bold text-kbmGray uppercase tracking-[0.2em] mt-1">Maschinenbau GmbH</span>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:flex items-center space-x-6">
+                    <!-- Connection Status Badge -->
+                    <div id="netbird-status" class="flex items-center px-3 py-1.5 rounded-full border bg-slate-50 border-slate-200 transition-all duration-500">
+                        <span id="status-dot" class="w-2 h-2 rounded-full bg-kbmWarning mr-2 animate-pulse"></span>
+                        <span id="status-text" class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Checking Security...</span>
+                    </div>
+
+                    <div class="flex space-x-8 items-center text-sm font-bold uppercase tracking-wider">
+                        <a href="#produkte" class="hover:text-kbmAccent transition">Rührwerke</a>
+                        <a href="#biogas" class="hover:text-kbmAccent transition">Biogas</a>
+                        <a href="#kontakt" class="hover:text-kbmAccent transition">Beratung</a>
+                        <a id="nav-portal-btn" href="#portal" class="bg-slate-100 text-kbmGray px-6 py-3 rounded shadow-sm hover:bg-slate-200 transition flex items-center opacity-50 cursor-not-allowed">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 00-2 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            Service Portal
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-40 industrial-pattern overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-white">
+            <div class="max-w-3xl">
+                <div class="inline-block px-4 py-1 mb-6 text-xs font-bold tracking-[0.3em] uppercase bg-blue-500/20 border border-blue-400/30 rounded text-blue-200">
+                    Innovation & Tradition
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-black mb-8 leading-tight italic">
+                    Hochleistungs-<br>Güllerührwerke
+                </h1>
+                <p class="text-xl lg:text-2xl text-blue-100/80 mb-12 leading-relaxed font-medium">
+                    Made in Germany seit 1958. <br class="hidden md:block">
+                    Präzise Rührtechnik für Agrar, Biogas und Industrie.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#produkte" class="px-10 py-5 bg-white text-kbmBlue font-black rounded shadow-2xl hover:bg-blue-50 transition text-center uppercase tracking-wider">Produktkatalog</a>
+                    <a href="#portal" class="px-10 py-5 border-2 border-white/30 text-white font-black rounded hover:bg-white/10 transition text-center uppercase tracking-wider">Technische Daten</a>
+                </div>
+            </div>
+        </div>
+        <!-- Dekorative Elemente -->
+        <div class="absolute right-0 bottom-0 w-1/3 h-full bg-gradient-to-l from-kbmBlue to-transparent opacity-50"></div>
+    </section>
+
+    <!-- Kernbereiche / Cards -->
+    <section id="produkte" class="py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-20">
+                <h2 class="text-4xl font-black text-kbmBlue italic uppercase">Branchenlösungen</h2>
+                <div class="w-24 h-2 bg-kbmAccent mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Card 1: Agrar -->
+                <div class="bg-white p-10 rounded-2xl border border-slate-200 shadow-sm card-hover transition-all duration-300 flex flex-col h-full">
+                    <div class="w-16 h-16 bg-slate-100 rounded-lg flex items-center justify-center mb-8">
+                        <svg class="w-8 h-8 text-kbmBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-black text-kbmBlue mb-4 italic uppercase">Agrarwirtschaft</h3>
+                    <p class="text-slate-600 mb-8 flex-grow leading-relaxed">
+                        Robuste Zapfwellen-Rührwerke der Typen <strong>B-60 bis F-168</strong>. Feuerverzinkt für maximale Langlebigkeit in Gruben und Lagunen.
+                    </p>
+                    <a href="#technik" class="text-kbmAccent font-bold flex items-center group">
+                        Details ansehen
+                        <svg class="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                </div>
+
+                <!-- Card 2: Biogas -->
+                <div id="biogas" class="bg-white p-10 rounded-2xl border border-slate-200 shadow-sm card-hover transition-all duration-300 flex flex-col h-full">
+                    <div class="w-16 h-16 bg-slate-100 rounded-lg flex items-center justify-center mb-8">
+                        <svg class="w-8 h-8 text-kbmBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-black text-kbmBlue mb-4 italic uppercase">Biogas</h3>
+                    <p class="text-slate-600 mb-8 flex-grow leading-relaxed">
+                        Hocheffiziente <strong>Paddel-Profi</strong> Rührwerke für Fermenter. Optimierte Durchmischung bei minimalem Energieverbrauch.
+                    </p>
+                    <a href="#biogas-detail" class="text-kbmAccent font-bold flex items-center group">
+                        Paddel-Profi entdecken
+                        <svg class="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                </div>
+
+                <!-- Card 3: Industrie / Spaltenmixer -->
+                <div id="spaltenmixer" class="bg-white p-10 rounded-2xl border border-slate-200 shadow-sm card-hover transition-all duration-300 flex flex-col h-full">
+                    <div class="w-16 h-16 bg-slate-100 rounded-lg flex items-center justify-center mb-8">
+                        <svg class="w-8 h-8 text-kbmBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-black text-kbmBlue mb-4 italic uppercase">Spaltenmixer</h3>
+                    <p class="text-slate-600 mb-8 flex-grow leading-relaxed">
+                        Speziallösungen für den Stallboden. Unsere Mixer passen durch engste Sehschlitze – Aufrühren ohne Umstallen der Tiere.
+                    </p>
+                    <a href="#" class="text-kbmAccent font-bold flex items-center group">
+                        Modell-Übersicht
+                        <svg class="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Paddel-Profi Detail Section -->
+    <section id="biogas-detail" class="py-24 bg-slate-100 border-y border-slate-200 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Text Content -->
+                <div>
+                    <div class="inline-block px-4 py-1 mb-6 text-xs font-bold tracking-widest uppercase bg-green-500/10 text-green-700 border border-green-500/20 rounded">
+                        Biogas Innovation 2025
+                    </div>
+                    <h2 class="text-4xl font-black text-kbmBlue italic uppercase leading-tight mb-6">
+                        Paddel-Profi:<br>Der flüsternde Riese.
+                    </h2>
+                    <p class="text-slate-600 text-lg mb-8 leading-relaxed italic">
+                        Speziell für Fermenter mit hohem TS-Gehalt entwickelt. Unsere waagerechten Einbau-Rührwerke garantieren eine biologicschonende Vermischung ohne Seile oder Ketten im Behälter.
+                    </p>
+                    
+                    <div class="space-y-6 mb-10">
+                        <div class="flex items-start">
+                            <div class="mt-1 bg-green-500 rounded-full p-1 mr-4 shrink-0 shadow-sm">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-kbmBlue italic uppercase text-sm">Maximale TS-Verträglichkeit</h4>
+                                <p class="text-sm text-slate-500 font-medium">Sicheres Aufbrechen von Schwimmschichten bei minimalem Eigenstrombedarf durch hohes Drehmoment.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="mt-1 bg-green-500 rounded-full p-1 mr-4 shrink-0 shadow-sm">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-kbmBlue italic uppercase text-sm">Außenliegende Wartung</h4>
+                                <p class="text-sm text-slate-500 font-medium">Antrieb und Hauptlagerung sind von außen zugänglich – kein Entleeren des Behälters für Servicearbeiten nötig.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#kontakt" class="inline-flex items-center px-8 py-4 bg-kbmBlue text-white font-black rounded shadow-lg hover:bg-blue-800 transition uppercase tracking-widest text-xs">
+                        Planungsmappe anfordern
+                    </a>
+                </div>
+
+                <!-- Visual Specs Box -->
+                <div class="bg-white p-10 rounded-[3rem] shadow-2xl border border-slate-200 relative">
+                    <div class="absolute -top-4 -right-4 bg-kbmBlue text-white px-6 py-2 rounded-full font-black italic text-sm shadow-xl">
+                        KBM-PRO-2025
+                    </div>
+                    <div class="text-[10px] font-black text-slate-400 mb-8 uppercase tracking-[0.3em] italic border-b border-slate-100 pb-4">Technische Eckdaten (Update 2025)</div>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center py-2 border-b border-slate-50">
+                            <span class="text-slate-500 font-bold uppercase text-[10px] tracking-widest">Motorleistung</span>
+                            <span class="font-black text-kbmBlue text-lg">bis 30,0 kW</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-slate-50">
+                            <span class="text-slate-500 font-bold uppercase text-[10px] tracking-widest">Wellenlänge</span>
+                            <span class="font-black text-kbmBlue text-lg">bis 18,0 m</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-slate-50">
+                            <span class="text-slate-500 font-bold uppercase text-[10px] tracking-widest">Paddelanzahl</span>
+                            <span class="font-black text-kbmBlue text-lg">bis zu 10 Stk.</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-slate-100">
+                            <span class="text-slate-500 font-bold uppercase text-[10px] tracking-widest">Abtriebsdrehzahl</span>
+                            <span class="font-black text-kbmBlue text-lg italic">5 – 10 U/min</span>
+                        </div>
+                        <div class="mt-10 p-6 bg-green-50 rounded-2xl border border-green-100 text-center">
+                            <div class="text-[9px] text-green-700 uppercase font-black mb-1 tracking-widest italic">Emissionswert</div>
+                            <div class="text-3xl font-black text-green-600">65-68 dB(A)</div>
+                            <div class="text-[10px] text-green-700/60 font-bold mt-1">Hocheffizienter Flüsterbetrieb</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technische Spezifikationen -->
+    <section id="technik" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16">
+                <h2 class="text-4xl font-black text-kbmBlue italic uppercase">Technische Daten</h2>
+                <p class="text-kbmGray mt-2 font-medium tracking-wide">Leistungsvergleich der Referenzmodelle</p>
+                <div class="w-24 h-2 bg-kbmAccent mt-4"></div>
+            </div>
+
+            <div class="overflow-x-auto rounded-3xl border border-slate-200 shadow-sm">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200">
+                            <th class="px-8 py-5 text-xs font-black text-kbmBlue uppercase tracking-[0.2em] italic">Merkmal</th>
+                            <th class="px-8 py-5 text-xs font-black text-kbmBlue uppercase tracking-[0.2em] italic text-center">Typ B-60 (Kompakt)</th>
+                            <th class="px-8 py-5 text-xs font-black text-kbmBlue uppercase tracking-[0.2em] italic text-center">Typ F-168 (Hochleistung)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="px-8 py-5 font-bold text-slate-700">Optimaler Einsatz</td>
+                            <td class="px-8 py-5 text-slate-600 text-center">Gruben bis ca. 3x8 m</td>
+                            <td class="px-8 py-5 text-slate-600 text-center">Großbehälter & Lagunen</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="px-8 py-5 font-bold text-slate-700">Außenrohr</td>
+                            <td class="px-8 py-5 text-slate-600 text-center">Ø 60,3 mm</td>
+                            <td class="px-8 py-5 text-slate-600 text-center">Ø 168,3 mm (verstärkt)</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="px-8 py-5 font-bold text-slate-700">Rührflügel (Standard)</td>
+                            <td class="px-8 py-5 text-slate-600 text-center">Ø 450 mm</td>
+                            <td class="px-8 py-5 text-slate-600 text-center">Ø 850 mm (Massivflügel)</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="px-8 py-5 font-bold text-slate-700">Leistungsbedarf</td>
+                            <td class="px-8 py-5 text-slate-600 text-center">Standard-Schlepper</td>
+                            <td class="px-8 py-5 text-slate-600 text-center">bis 250 kW (340 PS)</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="px-8 py-5 font-bold text-slate-700">Antriebswelle</td>
+                            <td class="px-8 py-5 text-slate-600 text-center">Wälz-/Gleitlager</td>
+                            <td class="px-8 py-5 text-slate-600 text-center">Ø 45mm im Ölbad</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="px-8 py-5 font-bold text-slate-700">Besonderheit</td>
+                            <td class="px-8 py-5 text-slate-600 text-center">Leichtbau / Wendig</td>
+                            <td class="px-8 py-5 text-slate-600 text-center">SiC/SiC Gleitringdichtung</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-10 flex items-center p-6 bg-slate-100 rounded-2xl border border-slate-200">
+                <svg class="w-6 h-6 text-kbmBlue mr-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <p class="text-sm text-slate-600 font-medium">
+                    Alle Buschmann Rührwerke sind standardmäßig <strong>feuerverzinkt</strong> und in Nutzlängen von 3,2 m bis über 10 m verfügbar. 
+                    Sonderausführungen (z.B. V2A / V4A) für industrielle Abwassertechnik auf Anfrage lieferbar.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontakt Sektion -->
+    <section id="kontakt" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Kontakt Info -->
+                <div>
+                    <h2 class="text-4xl font-black text-kbmBlue italic uppercase leading-tight mb-6">Persönliche Beratung</h2>
+                    <p class="text-slate-600 text-lg mb-10 leading-relaxed font-medium">
+                        Haben Sie Fragen zu unseren Rührwerken oder benötigen Sie eine maßgeschneiderte Lösung für Ihr Projekt? Unser Expertenteam in Hamminkeln ist für Sie da.
+                    </p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-center space-x-6">
+                            <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-kbmBlue border border-slate-200">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 011.94.82l-1.5 8.235a1 1 0 01-1.89.4l-2.26-4.105z M14 19l2.26-4.105a1 1 0 011.89-.4l1.5 8.235a1 1 0 01-1.94.82h-3.28a2 2 0 01-2-2z"/></svg>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-black text-slate-400 uppercase tracking-widest italic">Zentrale</span>
+                                <span class="text-xl font-bold text-kbmBlue tracking-tight">+49 (0) 28 52 / 91 11-0</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-6">
+                            <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-kbmBlue border border-slate-200">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-black text-slate-400 uppercase tracking-widest italic">E-Mail Service</span>
+                                <span class="text-xl font-bold text-kbmBlue italic">info@guelleruehrwerke.de</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formular Card -->
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-2xl border border-slate-200">
+                    <form action="#" method="POST" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 italic ml-1">Name</label>
+                                <input type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-kbmAccent outline-none transition" placeholder="Vor- & Nachname">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 italic ml-1">Unternehmen</label>
+                                <input type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-kbmAccent outline-none transition" placeholder="Firma / Betrieb">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 italic ml-1">E-Mail</label>
+                                <input type="email" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-kbmAccent outline-none transition" placeholder="mail@beispiel.de">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 italic ml-1">Telefon</label>
+                                <input type="tel" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-kbmAccent outline-none transition" placeholder="+49 ...">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 italic ml-1">Anfrage-Typ</label>
+                            <select class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-kbmAccent outline-none transition appearance-none cursor-pointer">
+                                <option>Allgemeine Anfrage</option>
+                                <option>Ersatzteil-Anforderung</option>
+                                <option>Neuanlage / Konfiguration</option>
+                                <option>Wartungstermin</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 italic ml-1">Ihre Nachricht</label>
+                            <textarea rows="4" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-kbmAccent outline-none transition" placeholder="Beschreiben Sie kurz Ihr Anliegen..."></textarea>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <input type="checkbox" required class="mt-1 rounded text-kbmAccent focus:ring-kbmAccent">
+                            <p class="text-[10px] text-slate-400 font-medium">Ich stimme zu, dass meine Angaben zur Bearbeitung der Anfrage erhoben und verarbeitet werden. (Datenschutzerklärung)</p>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-kbmBlue text-white font-black rounded-xl hover:bg-blue-800 transition uppercase tracking-[0.2em] text-xs shadow-xl">
+                            Anfrage jetzt senden
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NetBird Info Section -->
+    <section id="portal" class="bg-slate-900 py-24 text-white overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-black mb-8 italic uppercase leading-tight">Technisches<br>Daten-Zentrum</h2>
+                    <p class="text-slate-400 text-lg mb-10 leading-relaxed">
+                        Für Ingenieure und Planungsbüros bieten wir exklusiven Zugriff auf CAD-Dateien, Lastdiagramme und detaillierte Spezifikationen unserer Rührwerke.
+                    </p>
+                    <div class="flex items-center space-x-4 mb-8">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded flex items-center justify-center border border-blue-500/30">
+                            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 00-2 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </div>
+                        <div class="text-sm">
+                            <span class="block font-bold text-blue-400 uppercase tracking-widest">Sichere Verbindung</span>
+                            <span id="mesh-hostname" class="text-slate-500 font-mono italic">dev-bdf.netbird.selfhosted</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="portal-card" class="bg-white/5 border border-white/10 p-10 rounded-3xl backdrop-blur-sm transition-all duration-700">
+                    <h4 class="text-xl font-bold mb-6 italic uppercase">Partner Login</h4>
+                    <div id="secure-lock-msg" class="text-sm text-slate-400 mb-8 italic leading-relaxed">
+                        <span class="text-kbmWarning font-black block mb-2 uppercase tracking-widest">Zugriff verweigert</span>
+                        Diese Zone ist durch ein privates Mesh-Netzwerk (NetBird) geschützt. Der Zugriff ist nur über den autorisierten Mesh-Host möglich.
+                    </div>
+                    <button id="secure-download-btn" disabled class="w-full py-4 bg-slate-700 text-slate-400 font-black rounded cursor-not-allowed transition uppercase tracking-widest shadow-xl">
+                        Inhalte gesperrt
+                    </button>
+                    <p id="netbird-guide" class="mt-4 text-[10px] text-slate-500 text-center uppercase tracking-widest">
+                        Bitte verbinden Sie Ihren NetBird Client mit der Gruppe "KBM-Dev"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 lg:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="bg-kbmBlue text-white w-10 h-10 flex items-center justify-center rounded font-black italic shadow-md">KB</div>
+                        <span class="text-xl font-black text-kbmBlue tracking-tighter uppercase italic">Buschmann</span>
+                    </div>
+                    <p class="text-slate-500 max-w-sm text-sm leading-relaxed italic">
+                        Seit über 65 Jahren Ihr Partner für innovative Rührtechnik. Qualität, Standfestigkeit und Service direkt vom Hersteller.
+                    </p>
+                </div>
+                <div>
+                    <h5 class="font-black text-kbmBlue uppercase tracking-widest text-xs mb-6 italic">Kontakt</h5>
+                    <address class="text-sm text-slate-600 not-italic space-y-2">
+                        Industriestraße 18<br>
+                        46499 Hamminkeln<br>
+                        Tel: +49 (0) 28 52 / 91 11-0<br>
+                        Mail: info@guelleruehrwerke.de
+                    </address>
+                </div>
+                <div>
+                    <h5 class="font-black text-kbmBlue uppercase tracking-widest text-xs mb-6 italic">Rechtliches</h5>
+                    <ul class="text-sm text-slate-600 space-y-2 font-medium">
+                        <li><a href="#" class="hover:text-kbmAccent transition">Impressum</a></li>
+                        <li><a href="#" class="hover:text-kbmAccent transition">Datenschutz</a></li>
+                        <li><a href="#" class="hover:text-kbmAccent transition">AGB</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-100 text-[10px] text-slate-400 font-bold uppercase tracking-[0.4em]">
+                &copy; 2026 Karl Buschmann Maschinenbau GmbH. Alle Rechte vorbehalten.
+            </div>
+        </div>
+    </footer>
+
+    <!-- NetBird Access Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const SECURE_HOST = 'dev-bdf.netbird.selfhosted';
+            const currentHost = window.location.hostname;
+            const isSecure = currentHost === SECURE_HOST;
+
+            // Elements
+            const statusDot = document.getElementById('status-dot');
+            const statusText = document.getElementById('status-text');
+            const statusBadge = document.getElementById('netbird-status');
+            const navPortalBtn = document.getElementById('nav-portal-btn');
+            const portalCard = document.getElementById('portal-card');
+            const secureBtn = document.getElementById('secure-download-btn');
+            const lockMsg = document.getElementById('secure-lock-msg');
+            const netbirdGuide = document.getElementById('netbird-guide');
+            const meshHostname = document.getElementById('mesh-hostname');
+
+            setTimeout(() => {
+                if (isSecure) {
+                    // Unlock UI
+                    statusDot.classList.remove('bg-kbmWarning', 'animate-pulse');
+                    statusDot.classList.add('bg-kbmSuccess');
+                    statusText.innerText = 'Secure Connection Active';
+                    statusText.classList.replace('text-slate-500', 'text-kbmSuccess');
+                    statusBadge.classList.replace('border-slate-200', 'border-kbmSuccess/30');
+                    statusBadge.classList.add('bg-kbmSuccess/5');
+
+                    navPortalBtn.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-slate-100', 'text-kbmGray');
+                    navPortalBtn.classList.add('bg-kbmBlue', 'text-white');
+                    navPortalBtn.disabled = false;
+
+                    portalCard.classList.remove('bg-white/5');
+                    portalCard.classList.add('bg-kbmSuccess/10', 'border-kbmSuccess/30');
+                    
+                    secureBtn.innerText = 'Datenblätter herunterladen (PDF)';
+                    secureBtn.disabled = false;
+                    secureBtn.classList.replace('bg-slate-700', 'bg-white');
+                    secureBtn.classList.replace('text-slate-400', 'text-kbmBlue');
+                    secureBtn.classList.remove('cursor-not-allowed');
+
+                    lockMsg.innerHTML = '<span class="text-kbmSuccess font-black block mb-2 uppercase tracking-widest">Zugriff gewährt</span> Willkommen im geschützten Partner-Bereich. Alle CAD-Daten sind nun verfügbar.';
+                    netbirdGuide.innerText = 'Verschlüsselte Peer-to-Peer Verbindung aktiv';
+                    meshHostname.classList.replace('text-slate-500', 'text-kbmSuccess');
+                } else {
+                    // Update Status to "Not Connected"
+                    statusDot.classList.remove('animate-pulse');
+                    statusText.innerText = 'Public Access Mode';
+                    statusText.classList.replace('text-slate-500', 'text-kbmWarning');
+                }
+            }, 800);
+        });
+    </script>
+
+</body>
+</html>

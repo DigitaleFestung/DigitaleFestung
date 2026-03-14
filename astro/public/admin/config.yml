@@ -1,0 +1,39 @@
+backend:
+  name: test-repo
+
+local_backend: true
+
+display_url: http://dev-bdf.netbird.selfhosted:8090
+media_folder: "public/assets"
+public_folder: "/assets"
+
+collections:
+  - name: "produkte"
+    label: "Produkte (Branchenlösungen)"
+    folder: "src/content/produkte"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Titel", name: "title", widget: "string" }
+      - { label: "Kategorie", name: "category", widget: "string" }
+      - { label: "Badge", name: "badge", widget: "string", required: false }
+      - { label: "Kurzbeschreibung", name: "shortDescription", widget: "text" }
+      - label: "Spezifikationen"
+        name: "specs"
+        widget: "object"
+        fields:
+          - { label: "Motor", name: "power", widget: "string", required: false }
+          - { label: "Länge", name: "length", widget: "string", required: false }
+          - { label: "RPM", name: "rpm", widget: "string", required: false }
+      - { label: "Inhalt", name: "body", widget: "markdown" }
+
+  - name: "tech_daten"
+    label: "Technische Vergleichstabelle"
+    folder: "src/content/technische-daten"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Merkmal", name: "merkmal", widget: "string" }
+      - { label: "Typ B-60", name: "typStandard", widget: "string" }
+      - { label: "Typ F-168", name: "typPower", widget: "string" }
+      - { label: "Reihenfolge", name: "order", widget: "number" }

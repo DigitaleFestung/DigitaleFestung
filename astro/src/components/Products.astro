@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+
+const allProducts = await getCollection('produkte');
+
+// Icons Mapping based on title
+const icons = {
+    "Agrar-Technik": `<svg class="w-40 h-40 text-slate-300" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1"><rect x="45" y="10" width="10" height="70" rx="2" /><circle cx="50" cy="80" r="15" stroke-dasharray="4 4" /><text x="5" y="15" fill="currentColor" font-size="6" font-family="monospace">AGRAR_TYPE_PTO</text></svg>`,
+    "Paddel-Profi": `<svg class="w-40 h-40 text-slate-300" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1"><line x1="10" y1="50" x2="90" y2="50" stroke-width="2" /><rect x="20" y="40" width="5" height="20" rx="1" /><rect x="45" y="40" width="5" height="20" rx="1" /><circle cx="90" cy="50" r="8" stroke-dasharray="2 2" /><text x="5" y="15" fill="currentColor" font-size="6" font-family="monospace">PADDEL_PROFI_2025</text></svg>`,
+    "Spaltenmixer": `<svg class="w-40 h-40 text-slate-300" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1"><rect x="48" y="20" width="4" height="60" rx="1" fill="currentColor" opacity="0.2" /><line x1="50" y1="20" x2="50" y2="80" stroke-width="1.5" /><path d="M35 75 L50 85 L65 75" stroke-width="2" stroke-linecap="round" /><circle cx="50" cy="25" r="3" fill="currentColor" /><path d="M40 30 L60 30 M40 40 L60 40 M40 50 L60 50" stroke-dasharray="2 2" /><text x="5" y="15" fill="currentColor" font-size="5" font-family="monospace" font-weight="bold">SLAT_MIXER_SPS_V2A</text></svg>`
+};
+
+const links = {
+    "Agrar-Technik": "#technik",
+    "Paddel-Profi": "#biogas-detail",
+    "Spaltenmixer": "#slat-mixer-detail"
+};
+---
+<section id="produkte" class="py-32 lg:py-48">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+        <div class="mb-24">
+            <h2 class="text-5xl font-black text-kbmBlue italic uppercase tracking-tighter">Branchenlösungen</h2>
+            <div class="w-32 h-3 bg-kbmAccent mt-6"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+            {allProducts.map(product => (
+                <div class="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm card-hover transition-all duration-500 flex flex-col h-full overflow-hidden">
+                    <div class="h-64 bg-slate-100 blueprint-bg flex items-center justify-center border-b border-slate-100">
+                        <Fragment set:html={icons[product.data.title]} />
+                    </div>
+                    <div class="p-12 flex flex-col flex-grow text-base">
+                        <h3 class="text-3xl font-black text-kbmBlue mb-6 italic uppercase leading-none">{product.data.title}</h3>
+                        <p class="text-slate-600 mb-10 flex-grow leading-relaxed">
+                            {product.data.shortDescription}
+                        </p>
+                        <a href={links[product.data.title]} class="text-kbmAccent font-black flex items-center group uppercase tracking-widest text-sm">
+                            Details entdecken
+                            <svg class="w-5 h-5 ml-3 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
