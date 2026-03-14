@@ -11,7 +11,7 @@ export default defineConfig({
   vite: {
     server: {
       strictPort: true,
-      allowedHosts: ['dev-bdf.netbird.selfhosted'],
+      allowedHosts: true,
       hmr: {
         host: 'dev-bdf.netbird.selfhosted',
         clientPort: 8090

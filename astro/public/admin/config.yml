@@ -3,6 +3,7 @@ backend:
 
 local_backend: true
 
+site_url: http://dev-bdf.netbird.selfhosted:8090
 display_url: http://dev-bdf.netbird.selfhosted:8090
 media_folder: "public/assets"
 public_folder: "/assets"
